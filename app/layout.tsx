@@ -18,11 +18,17 @@ const SITE_URL = 'https://criatech.online';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'CriaTech — Sites, Sistemas de Gestão & Design Digital',
+  title: 'Criação de Sites, Sistemas e Chatbots | CriaTech',
   description:
-    'CriaTech desenvolve sites de alta conversão, sistemas de gestão (BarberPro e CriaOficina) e identidade visual para empresas em todo o Brasil. Orçamento gratuito.',
+    'Criação de sites profissionais, landing pages, sistemas sob medida, chatbots e gestão de mídias sociais. A CriaTech atende empresas em todo o Brasil.',
   keywords: [
     'criação de sites',
+    'landing pages',
+    'criação de landing pages',
+    'chatbot para empresas',
+    'desenvolvimento de sistemas',
+    'gestão de mídias sociais',
+    'automação para empresas',
     'sistema de agendamento',
     'sistema de gestão',
     'barbearia',
@@ -37,17 +43,17 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     siteName: 'CriaTech',
-    title: 'CriaTech — Sites, Sistemas de Gestão & Design Digital',
+    title: 'Criação de Sites, Sistemas e Chatbots | CriaTech',
     description:
-      'Sistemas de gestão inteligentes, sites de alta conversão e automações que transformam seu negócio. Conheça o BarberPro e o CriaOficina.',
+      'Criação de sites, landing pages, sistemas de gestão, chatbots, automações e serviços de mídias sociais para empresas.',
     images: ['/images/logo.png'],
     url: SITE_URL,
     locale: 'pt_BR',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'CriaTech — Sites, Sistemas de Gestão & Design Digital',
-    description: 'Sistemas de gestão inteligentes, sites de alta conversão e automações que transformam seu negócio.',
+    title: 'Criação de Sites, Sistemas e Chatbots | CriaTech',
+    description: 'Sites profissionais, sistemas de gestão, landing pages, chatbots e mídias sociais para empresas.',
     images: ['/images/logo.png'],
   },
 };
@@ -60,7 +66,7 @@ const jsonLd = {
   logo: `${SITE_URL}/images/logo.png`,
   image: `${SITE_URL}/images/logo.png`,
   description:
-    'Desenvolvimento de sites, sistemas de gestão (BarberPro e CriaOficina) e design digital para empresas em todo o Brasil.',
+    'Criação de sites profissionais, landing pages, sistemas de gestão, chatbots, automações e gestão de mídias sociais para empresas em todo o Brasil.',
   areaServed: 'BR',
   founder: [
     { '@type': 'Person', name: 'Vitor Guilherme' },
