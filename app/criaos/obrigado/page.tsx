@@ -7,8 +7,9 @@ import '../form.css';
 import '../style.css';
 import './style.css';
 
-export const metadata: Metadata = { title: 'Retorno da assinatura | CriaOS', robots: { index: false, follow: false } };
+export const metadata: Metadata = {
+  icons: { icon: "/images/criaos-blue.svg", apple: "/images/criaos-blue.svg" }, title: 'Retorno da assinatura | CriaOS', robots: { index: false, follow: false } };
 
 export default function ThankYouPage() {
-  return <div className="criaos-page"><header className="criaos-nav"><div className="criaos-wrap criaos-nav-inner"><Link href="/criaos/" className="criaos-brand"><Image src="/images/logo.png" width={42} height={42} alt="" /><span>CRIA<b>TECH</b></span></Link><Link href="/criaos/" className="criaos-nav-cta">Voltar ao CriaOS</Link></div></header><CriaOSReturn /><Footer /></div>;
+  return <div className="criaos-page"><header className="criaos-nav"><div className="criaos-wrap criaos-nav-inner"><Link href="/criaos/" className="criaos-brand"><Image src="/images/criaos-blue.svg" width={42} height={42} alt="" /><span>cria<b>OS</b></span></Link><Link href="/criaos/" className="criaos-nav-cta">Voltar ao CriaOS</Link></div></header><CriaOSReturn /><Footer /></div>;
 }
