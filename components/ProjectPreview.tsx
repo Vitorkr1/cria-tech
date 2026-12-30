@@ -143,18 +143,13 @@ export default function ProjectPreview({ id, className = '' }: { id: string; cla
 
     case 'finpilot':
       return (
-        <div className={`${common} bg-[linear-gradient(160deg,#0a0f2a,#131a3a)]`}>
-          <div className="absolute inset-x-4 top-4 flex items-center gap-2">
-            <span className="text-lg">🤖</span>
-            <div className="h-2 w-[30%] rounded-sm bg-white/20" />
-          </div>
-          <div className="absolute inset-x-4 bottom-4 top-10 rounded-lg border border-brand-blue/15 bg-white/[0.03] p-2">
-            <div className="mb-1.5 h-1.5 w-[45%] rounded-sm bg-brand-cyan/40" />
-            <div className="flex h-[calc(100%-14px)] items-end gap-1">
-              {[40, 70, 55, 90, 65, 80].map((h, i) => (
-                <div key={i} className="flex-1 rounded-t bg-gradient-to-t from-brand-blue to-brand-cyan" style={{ height: `${h}%` }} />
-              ))}
+        <div className={`${common} bg-[#eaf1ff] p-5`}>
+          <div className="h-full overflow-hidden rounded-lg border border-[#d6e1f5] bg-white shadow-lg">
+            <div className="flex h-8 items-center justify-between border-b border-[#e5eaf3] px-3 text-[10px] font-bold text-[#0750e5]"><span>criaOS</span><span className="text-[#93a1b9]">VISÃO OPERACIONAL</span></div>
+            <div className="grid grid-cols-3 gap-2 p-3">
+              {['OS abertas', 'Na agenda', 'Em rota'].map((label, index) => <div key={label} className="rounded border border-[#e5eaf3] bg-[#f7f9fd] p-2"><div className="text-[8px] text-[#7a879b]">{label}</div><div className="mt-1 text-lg font-bold text-[#142546]">{[12, 5, 3][index]}</div></div>)}
             </div>
+            <div className="mx-3 space-y-2 rounded border border-[#e5eaf3] p-2">{['Instalação elétrica', 'Manutenção preventiva'].map(label => <div key={label} className="flex justify-between border-b border-[#edf1f8] py-1 text-[8px] text-[#576782]"><span>{label}</span><span className="text-[#0750e5]">Em andamento</span></div>)}</div>
           </div>
         </div>
       );

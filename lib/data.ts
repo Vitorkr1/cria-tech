@@ -6,11 +6,13 @@ export function waLink(message: string) {
 
 export const NAV_LINKS = [
   { href: '/#inicio', label: 'Início' },
+  { href: '/criaos/', label: 'CriaOS' },
   { href: '/#projetos', label: 'Projetos' },
   { href: '/#fundadores', label: 'Sobre' },
 ];
 
 export const FOOTER_LINKS = [
+  { href: '/criaos/', label: 'CriaOS' },
   { href: '/#projetos', label: 'Projetos' },
   { href: '/#fundadores', label: 'Sobre' },
   { href: '/#contato', label: 'Contato' },
@@ -76,17 +78,17 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'finpilot',
-    title: 'FinPilot AI',
+    title: 'CriaOS',
     isNew: true,
     category: 'sistema',
-    categoryLabel: 'Sistema com Inteligência Artificial',
-    tag: '🤖 Novo · IA',
-    image: '/images/finpilot.jpg',
-    icon: '🤖',
+    categoryLabel: 'Gestão de serviços técnicos',
+    tag: 'Novo sistema',
+    image: null,
+    icon: '🧰',
     description:
-      'Sistema inteligente de gestão financeira com dashboards automatizados, análise de fluxo de caixa e insights gerados por Inteligência Artificial para ajudar na tomada de decisão do negócio.',
-    tags: ['Inteligência Artificial', 'Financeiro', 'Dashboards'],
-    live: 'https://finpilot-ai-dvei.onrender.com/',
+      'Organize clientes, ordens de serviço, agenda, rotas, orçamentos, estoque e financeiro em um painel feito para equipes técnicas.',
+    tags: ['Ordens de Serviço', 'Rotas', 'Orçamentos', 'Estoque'],
+    live: '/criaos/',
   },
 
   // ---------- SITES (clientes reais atendidos pela CriaTech) ----------
