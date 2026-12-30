@@ -1,1 +1,12 @@
-.criaos-interest{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:34px;padding:30px;border:1px solid #dbe3ef;border-radius:18px;background:#f7f9fd}.criaos-interest h3{margin:12px 0;font-size:28px;font-weight:800;letter-spacing:-.04em}.criaos-interest p{color:#65738a;line-height:1.6}.criaos-interest-fields{display:grid;gap:12px}.criaos-interest-fields label{display:grid;gap:7px;color:#34425a;font-size:14px;font-weight:700}.criaos-interest-fields input,.criaos-interest-fields select{min-height:45px;border:1px solid #cbd5e4;border-radius:9px;background:#fff;padding:10px 12px;color:#17213a;font-size:16px}.criaos-interest-fields button{min-height:46px;margin-top:4px;border-radius:9px;background:#0750e5;color:#fff;font-weight:800}.criaos-interest-fields button:hover{background:#003bb8}.criaos-interest-note{grid-column:1/-1;margin:0;font-size:13px!important}@media(max-width:700px){.criaos-interest{grid-template-columns:1fr;padding:21px;gap:20px}}
+.criaos-interest { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: start; gap: 34px; max-width: 910px; margin: 26px auto 0; padding: 32px; border: 1px solid #dce5f2; border-radius: 18px; background: #fff; }
+.criaos-interest h3 { font-size: clamp(24px, 3vw, 32px); line-height: 1.15; font-weight: 800; letter-spacing: -.04em; margin: 13px 0; }
+.criaos-interest p { color: var(--co-muted); line-height: 1.65; font-size: 14px; }
+.criaos-interest-fields { display: grid; gap: 15px; min-width: 0; }
+.criaos-interest-fields label { display: grid; gap: 7px; color: #34425a; font-size: 14px; font-weight: 700; }
+.criaos-interest-fields input, .criaos-interest-fields select { width: 100%; min-width: 0; min-height: 48px; border: 1px solid #cad5e5; border-radius: 9px; background: #fff; padding: 10px 12px; color: #17213a; font-size: 16px; }
+.criaos-interest-fields button { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 49px; margin-top: 4px; padding: 12px; border-radius: 9px; background: var(--co-blue); color: #fff; font-weight: 800; }
+.criaos-interest-fields button:hover { background: #1040c3; }
+.criaos-interest-note { grid-column: 1/-1; margin: 0; font-size: 13px !important; padding-top: 14px; border-top: 1px solid #e1e8f1; }
+.criaos-interest-error { color: #ac1d28 !important; font-size: 13px; }
+.criaos-return .criaos-button { display: inline-flex; margin: 16px 0; }
+@media (max-width: 700px) { .criaos-interest { grid-template-columns: minmax(0,1fr); padding: 23px; gap: 20px; } }
