@@ -1,1 +1,42 @@
 .criaos-demo{display:grid;grid-template-columns:28% 1fr;min-height:330px;background:#f5f8fd;padding:16px}.criaos-demo-side{display:flex;flex-direction:column;gap:17px;border-radius:10px 0 0 10px;background:#142546;color:#b6c5df;padding:21px 15px;font-size:11px}.criaos-demo-side strong{margin-bottom:16px;color:#fff;font-size:18px}.criaos-demo-main{border:1px solid #e1e8f5;border-left:0;border-radius:0 10px 10px 0;background:#fff;padding:18px}.criaos-demo-heading{display:flex;align-items:center;justify-content:space-between;color:#233455;font-size:15px;font-weight:800}.criaos-demo-heading small{color:#8898af;font-size:10px;font-weight:600}.criaos-demo-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:22px 0}.criaos-demo-cards div{display:flex;flex-direction:column;gap:6px;border:1px solid #e6ecf5;border-radius:7px;background:#f8faff;padding:12px}.criaos-demo-cards small{font-size:9px;color:#73829b}.criaos-demo-cards strong{font-size:22px;color:#15213b}.criaos-demo-list{display:grid;gap:10px;border:1px solid #e6ecf5;border-radius:8px;padding:13px}.criaos-demo-list strong{font-size:11px}.criaos-demo-list span{display:flex;justify-content:space-between;border-top:1px solid #eef2f8;padding-top:7px;color:#62718b;font-size:9px}.criaos-demo-list b{color:#0750e5;font-weight:700}@media(max-width:700px){.criaos-demo{min-height:230px;padding:10px}.criaos-demo-side{gap:13px;padding:13px 9px;font-size:7px}.criaos-demo-side strong{font-size:13px;margin-bottom:5px}.criaos-demo-main{padding:11px}.criaos-demo-heading{font-size:11px}.criaos-demo-heading small{display:none}.criaos-demo-cards{margin:12px 0;gap:4px}.criaos-demo-cards div{padding:6px}.criaos-demo-cards small{font-size:7px}.criaos-demo-cards strong{font-size:15px}.criaos-demo-list{gap:5px;padding:7px}.criaos-demo-list span{font-size:7px}}
+
+/* Responsive layout: keep the dashboard readable instead of shrinking it. */
+.criaos-page .criaos-hero-grid > *, .criaos-page .criaos-flow-inner > *, .criaos-page .criaos-interest > *, .criaos-demo-main, .criaos-demo-cards > div { min-width: 0; }
+.criaos-page .criaos-interest-fields input, .criaos-page .criaos-interest-fields select { width: 100%; min-width: 0; max-width: 100%; }
+.criaos-demo-list span { gap: 8px; overflow-wrap: anywhere; }
+.criaos-demo-list b { text-align: right; }
+@media (min-width: 701px) and (max-width: 960px) {
+  .criaos-page .criaos-feature-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 700px) {
+  .criaos-page .criaos-nav-inner { height: auto; min-height: 68px; flex-wrap: wrap; gap: 8px 12px; padding-block: 10px; }
+  .criaos-page .criaos-nav nav { display: flex; order: 3; width: 100%; justify-content: space-between; gap: 8px; font-size: 13px; }
+  .criaos-page .criaos-nav nav a { padding-block: 8px; }
+  .criaos-page .criaos-hero { padding: 44px 0 54px; }
+  .criaos-page .criaos-hero h1 { font-size: clamp(34px, 9vw, 56px); overflow-wrap: break-word; }
+  .criaos-page .criaos-hero-actions { flex-wrap: wrap; gap: 16px; }
+  .criaos-page .criaos-hero-grid { gap: 32px; }
+  .criaos-demo { grid-template-columns: minmax(0,1fr); min-height: 0; padding: 12px; }
+  .criaos-demo-side { display: none; }
+  .criaos-demo-main { border: 1px solid #e1e8f5; border-radius: 10px; padding: 12px; }
+  .criaos-demo-heading { font-size: 15px; }
+  .criaos-demo-cards { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
+  .criaos-demo-cards div { padding: 8px 6px; }
+  .criaos-demo-cards small { font-size: 11px; overflow-wrap: anywhere; }
+  .criaos-demo-cards strong { font-size: 21px; }
+  .criaos-demo-list { padding: 10px; gap: 8px; }
+  .criaos-demo-list strong, .criaos-demo-list span { font-size: 11px; }
+  .criaos-page .criaos-plan { min-height: 0; padding: 24px; }
+  .criaos-page .criaos-close .criaos-button { max-width: 100%; text-align: center; }
+}
+@media (max-width: 380px) {
+  .criaos-page .criaos-wrap { width: calc(100% - 24px); }
+  .criaos-page .criaos-brand { font-size: 15px; gap: 5px; }
+  .criaos-page .criaos-brand img { width: 32px; height: 32px; }
+  .criaos-page .criaos-nav-cta { padding: 9px 7px; }
+  .criaos-page .criaos-hero-actions { align-items: stretch; flex-direction: column; }
+  .criaos-page .criaos-text-link { justify-content: center; min-height: 44px; }
+  .criaos-page .criaos-interest { padding: 16px; }
+  .criaos-demo-list span { flex-direction: column; gap: 3px; }
+  .criaos-demo-list b { text-align: left; }
+}
