@@ -8,7 +8,7 @@ import { CRIAOS_INTEREST_KEY, CRIAOS_PLANS, getCriaOSPlan, type CriaOSPlanId } f
 export default function CriaOSInterestForm() {
   const [company, setCompany] = useState('');
   const [email, setEmail] = useState('');
-  const [plan, setPlan] = useState<CriaOSPlanId>('equipe');
+  const [plan, setPlan] = useState<CriaOSPlanId>('basic');
   const [method, setMethod] = useState<'mercadopago' | 'pix'>('mercadopago');
   const [error, setError] = useState('');
 
