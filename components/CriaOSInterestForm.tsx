@@ -35,6 +35,7 @@ export default function CriaOSInterestForm() {
     // Neither these values nor a returned checkout URL prove that payment occurred.
     try {
       sessionStorage.setItem(CRIAOS_INTEREST_KEY, JSON.stringify({ company: normalizedCompany, email: normalizedEmail, plan: selectedPlan.id }));
+      sessionStorage.removeItem('criaos:whatsapp-opened');
     } catch { /* Payments can still be completed; manual support remains available. */ }
     window.location.assign(selectedPlan.checkout);
   }
