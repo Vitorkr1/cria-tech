@@ -34,7 +34,9 @@ export default function CriaOSInterestForm() {
     // These details are only a local convenience for requesting manual activation.
     // Neither these values nor a returned checkout URL prove that payment occurred.
     try {
-      sessionStorage.setItem(CRIAOS_INTEREST_KEY, JSON.stringify({ company: normalizedCompany, email: normalizedEmail, plan: selectedPlan.id }));
+      const interest = JSON.stringify({ company: normalizedCompany, email: normalizedEmail, plan: selectedPlan.id, createdAt: Date.now() });
+      sessionStorage.setItem(CRIAOS_INTEREST_KEY, interest);
+      localStorage.setItem(CRIAOS_INTEREST_KEY, interest);
       sessionStorage.removeItem('criaos:whatsapp-opened');
     } catch { /* Payments can still be completed; manual support remains available. */ }
     window.location.assign(selectedPlan.checkout);

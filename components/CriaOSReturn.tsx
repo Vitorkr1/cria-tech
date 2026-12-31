@@ -1,38 +1,70 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { waLink } from '@/lib/data';
-import { CRIAOS_INTEREST_KEY, CRIAOS_PLANS, getCriaOSPlan } from '@/lib/criaos';
+import { CRIAOS_INTEREST_KEY, CRIAOS_PLANS, getCriaOSPlan, type CriaOSPlanId } from '@/lib/criaos';
 
-const fallback = waLink('Olá! Gostaria de confirmar meu pagamento do CriaOS e solicitar a ativação.');
+type Interest = { company: string; email: string; plan: CriaOSPlanId; createdAt?: number };
+const openedKey = 'criaos:whatsapp-opened';
+
+function validInterest(value: unknown): Interest | null {
+  if (!value || typeof value !== 'object') return null;
+  const item = value as Record<string, unknown>;
+  if (typeof item.company !== 'string' || !item.company.trim() || typeof item.email !== 'string' || !item.email.trim()) return null;
+  if (typeof item.createdAt === 'number' && Date.now() - item.createdAt > 86400000) return null;
+  const knownPlan = CRIAOS_PLANS.some(plan => plan.id === item.plan || plan.name === item.plan) || ['equipe', 'escala', 'Equipe', 'Escala'].includes(String(item.plan));
+  if (!knownPlan) return null;
+  return { company: item.company.trim().slice(0, 120), email: item.email.trim().slice(0, 254), plan: getCriaOSPlan(item.plan).id, createdAt: typeof item.createdAt === 'number' ? item.createdAt : undefined };
+}
+
+function contactLink(data: Interest) {
+  const plan = getCriaOSPlan(data.plan);
+  return waLink(`Olá! Voltei do checkout do CriaOS. Empresa: ${data.company}. Plano: ${plan.name} (R$ ${plan.price}/mês). E-mail para login: ${data.email}. Podem conferir o pagamento e me orientar sobre a ativação?`);
+}
 
 export default function CriaOSReturn() {
-  const [contact, setContact] = useState(fallback);
-  const [hasInterest, setHasInterest] = useState(false);
+  const [data, setData] = useState<Interest>({ company: '', email: '', plan: 'basic' });
   const [ready, setReady] = useState(false);
+  const [automatic, setAutomatic] = useState(false);
+
   useEffect(() => {
-    // Checkout return is navigational only. Never treat URL parameters, client
-    // storage or a browser redirect as evidence of an approved payment.
-    try {
-      const saved = sessionStorage.getItem(CRIAOS_INTEREST_KEY);
-      const data = JSON.parse(saved || 'null');
-      const knownPlan = CRIAOS_PLANS.some(item => item.id === data?.plan || item.name === data?.plan) || ['equipe', 'escala', 'Equipe', 'Escala'].includes(data?.plan);
-      const plan = getCriaOSPlan(data?.plan);
-      if (knownPlan && typeof data.company === 'string' && data.company.trim() && typeof data.email === 'string' && data.email.trim()) {
-        setHasInterest(true);
-        const link = waLink(`Olá! Voltei do checkout do CriaOS. Empresa: ${data.company.trim().slice(0,120)}. Plano: ${plan.name} (R$ ${plan.price}/mês). E-mail para login: ${data.email.trim().slice(0,254)}. Podem conferir o pagamento e me orientar sobre a ativação?`);
-        setContact(link);
-        if (saved && sessionStorage.getItem('criaos:whatsapp-opened') !== saved) {
-          sessionStorage.setItem('criaos:whatsapp-opened', saved);
-          window.setTimeout(() => window.location.assign(link), 1200);
+    let saved: string | null = null;
+    try { saved = sessionStorage.getItem(CRIAOS_INTEREST_KEY) || localStorage.getItem(CRIAOS_INTEREST_KEY); } catch { /* O formulário abaixo continua disponível. */ }
+    let parsed: Interest | null = null;
+    try { parsed = validInterest(JSON.parse(saved || 'null')); } catch { /* O formulário abaixo continua disponível. */ }
+    if (parsed) {
+      setData(parsed);
+      try {
+        if (sessionStorage.getItem(openedKey) !== saved) {
+          setAutomatic(true);
+          sessionStorage.setItem(openedKey, saved || '');
+          const timer = window.setTimeout(() => window.location.assign(contactLink(parsed)), 1200);
+          setReady(true);
+          return () => window.clearTimeout(timer);
         }
-      }
-    } catch { /* Manual contact remains available. */ }
+      } catch { /* O botão permanece disponível. */ }
+    }
     setReady(true);
   }, []);
 
+  function send(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    window.location.assign(contactLink({ ...data, company: data.company.trim(), email: data.email.trim().toLowerCase() }));
+  }
+
   if (!ready) return <main className="criaos-return" aria-busy="true" />;
-  if (!hasInterest) return <main className="criaos-return"><div className="criaos-return-card"><span className="criaos-kicker">CONTRATAÇÃO CRIAOS</span><h1>Comece pelos planos.</h1><p>Escolha um plano para iniciar a contratação.</p><Link href="/criaos/#planos">Ver planos</Link></div></main>;
-  return <main className="criaos-return"><div className="criaos-return-card"><span className="criaos-kicker">AGUARDANDO CONFERÊNCIA</span><h1>Vamos confirmar sua contratação.</h1><p>Você retornou do checkout. Essa página não confirma que o pagamento foi aprovado e não libera acesso ao sistema.</p><p>O WhatsApp abrirá com o nome da empresa e o plano preenchidos. A CriaTech confere o pagamento antes de criar seu acesso.</p><a className="criaos-button" href={contact}>Abrir WhatsApp</a><p><Link href="/criaos/#planos">Voltar aos planos</Link></p></div></main>;
+  return <main className="criaos-return"><div className="criaos-return-card">
+    <span className="criaos-kicker">AGUARDANDO CONFERÊNCIA</span>
+    <h1>Vamos confirmar sua contratação.</h1>
+    <p>O retorno do checkout não confirma que o pagamento foi aprovado. A CriaTech confere a cobrança antes de liberar seu acesso.</p>
+    <p>{automatic ? 'O WhatsApp abrirá com seus dados preenchidos.' : 'Informe os dados da empresa para abrir uma mensagem pronta no WhatsApp.'}</p>
+    <form onSubmit={send}>
+      <label>Nome da empresa<input required maxLength={120} autoComplete="organization" value={data.company} onChange={event => setData({ ...data, company: event.target.value })} /></label>
+      <label>E-mail para login<input required type="email" maxLength={254} autoComplete="email" value={data.email} onChange={event => setData({ ...data, email: event.target.value })} /></label>
+      <label>Plano<select value={data.plan} onChange={event => setData({ ...data, plan: event.target.value as CriaOSPlanId })}>{CRIAOS_PLANS.map(plan => <option key={plan.id} value={plan.id}>{plan.name} · R$ {plan.price}/mês</option>)}</select></label>
+      <button type="submit">Abrir WhatsApp</button>
+    </form>
+    <p><Link href="/criaos/#planos">Voltar aos planos</Link></p>
+  </div></main>;
 }
